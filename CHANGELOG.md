@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.80] - 2026-11-01
+
+### Added
+- AVANTAN8N-59 Einstellung „avanta Version“ und Kundengruppe(n) bei Company Create je nach avanta-Version
+
 ## [0.1.79] - 2026-10-26
 
 ### Changed
