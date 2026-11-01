@@ -8,7 +8,7 @@ import type {
 import { NodeApiError, NodeOperationError } from 'n8n-workflow';
 
 import { updateDisplayOptions } from '../../../helpers/displayOptions';
-import { prepareErrorData, formatExtensionAttributes, formatDate } from '../../../helpers/utils';
+import { prepareErrorData, formatExtensionAttributes, formatDate, getJsonArrayParameter } from '../../../helpers/utils';
 import { createApiRequest } from '../../../transport';
 import type { DocumentFile, InvoiceItem, InvoiceReport } from '../../../transport';
 
@@ -376,13 +376,6 @@ const properties: INodeProperties[] = [
 																		description: 'Packaging unit of the item',
 																	},
 																	{
-																		displayName: 'Status',
-																		name: 'status',
-																		type: 'string',
-																		default: '',
-																		description: 'Status of the item',
-																	},
-																	{
 																		displayName: 'Tax Amount',
 																		name: 'tax_amount',
 																		type: 'number',
@@ -575,7 +568,7 @@ export async function execute(this: IExecuteFunctions): Promise<INodeExecutionDa
             };
 
             if (this.getNodeParameter('invoice_positions_type', i) == 'json') {
-                report.invoice_positions = this.getNodeParameter('invoice_positions_json', i) as Array<InvoiceItem>;
+                report.invoice_positions = getJsonArrayParameter.call(this, 'invoice_positions_json', i) as unknown as Array<InvoiceItem>;
             } else {
                 const positionsCollection = this.getNodeParameter('invoice_positions', i) as {
                     position?: Array<Partial<InvoiceItem> & { additionalFields?: Record<string, any> }>

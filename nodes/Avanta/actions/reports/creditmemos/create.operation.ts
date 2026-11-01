@@ -8,7 +8,7 @@ import type {
 import { NodeApiError, NodeOperationError } from 'n8n-workflow';
 
 import { updateDisplayOptions } from '../../../helpers/displayOptions';
-import { prepareErrorData, formatExtensionAttributes, formatDate } from '../../../helpers/utils';
+import { prepareErrorData, formatExtensionAttributes, formatDate, getJsonArrayParameter } from '../../../helpers/utils';
 import { createApiRequest } from '../../../transport';
 import type { DocumentFile, CreditmemoItem, CreditmemoReport } from '../../../transport';
 
@@ -566,7 +566,7 @@ export async function execute(this: IExecuteFunctions): Promise<INodeExecutionDa
             };
 
             if (this.getNodeParameter('creditmemo_positions_type', i) == 'json') {
-                report.creditmemo_positions = this.getNodeParameter('creditmemo_positions_json', i) as Array<CreditmemoItem>;
+                report.creditmemo_positions = getJsonArrayParameter.call(this, 'creditmemo_positions_json', i) as unknown as Array<CreditmemoItem>;
             } else {
                 const positionsCollection = this.getNodeParameter('creditmemo_positions', i) as {
                     position?: Array<Partial<CreditmemoItem> & { additionalFields?: Record<string, any> }>

@@ -3,7 +3,8 @@ import type {INodeProperties} from 'n8n-workflow';
 import * as create from './create.operation';
 import * as remove from './remove.operation';
 
-export {create, remove};
+// the dropdown value is 'delete' (kept for existing workflows), the router looks the operation up by that value
+export {create, remove as delete};
 
 export const description: INodeProperties[] = [
 	{

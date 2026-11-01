@@ -82,12 +82,6 @@ const properties: INodeProperties[] = [
                 default: '',
             },
             {
-                displayName: 'Fax',
-                name: 'fax',
-                type: 'string',
-                default: '',
-            },
-            {
                 displayName: 'Job Title',
                 name: 'job_title',
                 type: 'string',
@@ -104,12 +98,6 @@ const properties: INodeProperties[] = [
                 name: 'photo',
                 type: 'string',
                 placeholder: 'contact/1/image.png',
-                default: '',
-            },
-            {
-                displayName: 'Skype',
-                name: 'skype',
-                type: 'string',
                 default: '',
             },
             {

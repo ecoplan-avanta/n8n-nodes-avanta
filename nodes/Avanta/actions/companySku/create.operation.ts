@@ -119,14 +119,16 @@ export async function execute(
         }
     }
 
-    try {
-        const executionData = await createApiRequest.call(this, data, restUrl);
-        returnData.push(...executionData);
-    } catch (error) {
-        if (this.continueOnFail()) {
-            returnData.push(...prepareErrorData.call(this, error, 0));
-        } else {
-            throw new NodeApiError(this.getNode(), error as JsonObject);
+    if (bulk && data.length > 0) {
+        try {
+            const executionData = await createApiRequest.call(this, data, restUrl);
+            returnData.push(...executionData);
+        } catch (error) {
+            if (this.continueOnFail()) {
+                returnData.push(...prepareErrorData.call(this, error, 0));
+            } else {
+                throw new NodeApiError(this.getNode(), error as JsonObject);
+            }
         }
     }
     return returnData;

@@ -5,7 +5,7 @@ import type {
 	INodeExecutionData
 } from 'n8n-workflow';
 
-import { NodeApiError } from 'n8n-workflow';
+import { NodeApiError, NodeOperationError } from 'n8n-workflow';
 import { magentoApiRequest, magentoApiRequestAllItems } from '../transport';
 import type { Search } from '../transport';
 
@@ -218,6 +218,19 @@ export function validateJSON(json: string | undefined): any {
 		result = undefined;
 	}
 	return result;
+}
+
+/**
+ * Reads a `json` parameter that has to contain an array. n8n returns such parameters as string
+ * (or already parsed when set via expression), so both are accepted.
+ */
+export function getJsonArrayParameter(this: IExecuteFunctions, name: string, i: number): IDataObject[] {
+	const raw = this.getNodeParameter(name, i, '[]') as unknown;
+	const parsed = typeof raw === 'string' ? validateJSON(raw) : raw;
+	if (!Array.isArray(parsed)) {
+		throw new NodeOperationError(this.getNode(), `"${name}" must be a JSON array`, { itemIndex: i });
+	}
+	return parsed;
 }
 
 export function getProductOptionalFields(): INodeProperties[] {
