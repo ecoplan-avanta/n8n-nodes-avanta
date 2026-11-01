@@ -11,7 +11,7 @@ import type {IDataObject, IExecuteFunctions, INodeExecutionData, INodeProperties
 import {NodeApiError, NodeOperationError} from 'n8n-workflow';
 
 import {updateDisplayOptions} from '../../../helpers/displayOptions';
-import {formatDate, formatExtensionAttributes, prepareErrorData} from '../../../helpers/utils';
+import {formatDate, formatExtensionAttributes, prepareErrorData, getJsonArrayParameter } from '../../../helpers/utils';
 import type {DocumentFile, RetoureItem, RetoureReport} from '../../../transport';
 import {createApiRequest} from '../../../transport';
 
@@ -426,7 +426,7 @@ export async function execute(this: IExecuteFunctions): Promise<INodeExecutionDa
             };
 
             if (this.getNodeParameter('retoure_positions_type', i) == 'json') {
-                report.retoure_positions = this.getNodeParameter('retoure_positions_json', i) as Array<RetoureItem>;
+                report.retoure_positions = getJsonArrayParameter.call(this, 'retoure_positions_json', i) as unknown as Array<RetoureItem>;
             } else {
                 const positionsCollection = this.getNodeParameter('retoure_positions', i) as { position?: Array<Partial<RetoureItem> & { additionalFields?: Record<string, any> }> };
                 const positionsArray = positionsCollection?.position ?? [];

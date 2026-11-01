@@ -29,13 +29,13 @@ export const description: INodeProperties[] = [
             {
                 name: 'Create or Update',
                 value: 'create',
-                description: 'Create a new company rule, or update it if it already exists (available from avanta v3.6)',
+                description: 'Create a new company rule, or update it if it already exists',
                 action: 'Create or update a company rule',
             },
             {
                 name: 'Get Many',
                 value: 'getAll',
-                description: 'Retrieve a list of company rules (available from avanta v3.6)',
+                description: 'Retrieve a list of company rules',
                 action: 'Retrieve a list of company rules',
             },
         ],

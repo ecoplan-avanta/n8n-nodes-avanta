@@ -230,7 +230,10 @@ export async function execute(this: IExecuteFunctions): Promise<INodeExecutionDa
       if (parentId !== '') categoryRaw.parent_id = parentId;
 
       // Additional simple fields
-      if (additionalFields.url_key) categoryRaw.url_key = additionalFields.url_key;
+      // url_key is an EAV attribute of the category, the API only accepts it as custom attribute
+      if (additionalFields.url_key && !customAttributes.some((attr) => attr.attribute_code === 'url_key')) {
+        customAttributes.push({ attribute_code: 'url_key', value: additionalFields.url_key });
+      }
       if (typeof additionalFields.include_in_menu === 'boolean') categoryRaw.include_in_menu = additionalFields.include_in_menu;
       if (additionalFields.position !== undefined && additionalFields.position !== '') categoryRaw.position = additionalFields.position;
       if (customAttributes.length > 0) categoryRaw.custom_attributes = customAttributes;

@@ -222,11 +222,11 @@ export async function getCompanyRolesExternalId(this: ILoadOptionsFunctions | IE
 }
 
 export async function getCustomAttributes(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
-	const resource = this.getCurrentNodeParameter('resource') as string;
+	// only used for company users, whose custom attributes are the customer's EAV attributes
 	const attributes = (await magentoApiRequest.call(
 		this,
 		'GET',
-		`/V1/attributeMetadata/${resource}`,
+		'/V1/attributeMetadata/customer',
 	)) as CustomerAttributeMetadata[];
 	const returnData: INodePropertyOptions[] = [];
 	for (const attribute of attributes) {
@@ -348,7 +348,8 @@ export async function getExtensionAttributes(this: ILoadOptionsFunctions): Promi
 		inquiries: 'Ecoplan\\ProlineOffer\\Api\\Data\\InquiryInterface',
 		returns: 'Ecoplan\\Retoure\\Api\\Data\\RetoureHeadInterface',
 		returnItems: 'Ecoplan\\Retoure\\Api\\Data\\RetoureItemInterface',
-        downloads: 'Ecoplan\\ProlineDownloadCenter\\Api\\Data\\ItemRepositoryInterface'
+        download: 'Ecoplan\\ProlineDownloadCenter\\Api\\Data\\ItemInterface',
+        salesOrg: 'Ecoplan\\Proline\\Api\\Data\\SalesOrgInterface',
     };
 
 	const body = {

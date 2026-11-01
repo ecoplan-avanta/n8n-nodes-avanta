@@ -91,6 +91,10 @@ export const description: INodeProperties[] = [
 			show: {
 				operation: ['create', 'linkCompany', 'linkSalesorg', 'createCategory', 'createItem', 'importBom'],
 			},
+			// trackings are always sent as one batch request
+			hide: {
+				resource: ['trackings'],
+			},
 		},
 	},
 	{
@@ -103,6 +107,10 @@ export const description: INodeProperties[] = [
 			show: {
 				bulk: [true],
 				operation: ['create', 'linkCompany', 'linkSalesorg', 'createCategory', 'createItem', 'importBom'],
+			},
+			// these reports are saved synchronously (bulk is passed as asBulk), the dataflow ID only applies to async requests
+			hide: {
+				resource: ['orders', 'invoices', 'creditmemos', 'shipments', 'reshipments', 'backorders', 'trackings'],
 			},
 		},
 	}

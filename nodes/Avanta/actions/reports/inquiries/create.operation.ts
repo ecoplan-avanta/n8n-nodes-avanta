@@ -17,7 +17,7 @@ import type {
 import { NodeApiError, NodeOperationError } from 'n8n-workflow';
 
 import { updateDisplayOptions } from '../../../helpers/displayOptions';
-import { prepareErrorData, formatExtensionAttributes, formatDate } from '../../../helpers/utils';
+import { prepareErrorData, formatExtensionAttributes, formatDate, getJsonArrayParameter } from '../../../helpers/utils';
 import {createApiRequest} from '../../../transport';
 import type { DocumentFile, InquiryItem, InquiryReport } from '../../../transport';
 
@@ -368,7 +368,7 @@ export async function execute(this: IExecuteFunctions): Promise<INodeExecutionDa
             };
 
             if (this.getNodeParameter('inquiry_positions_type', i) == 'json') {
-                report.inquiry_positions = this.getNodeParameter('inquiry_positions_json', i) as Array<InquiryItem>;
+                report.inquiry_positions = getJsonArrayParameter.call(this, 'inquiry_positions_json', i) as unknown as Array<InquiryItem>;
             } else {
                 const positionsCollection = this.getNodeParameter('inquiry_positions', i) as { position?: Array<Partial<InquiryItem> & { additionalFields?: Record<string, any> }> };
                 const positionsArray = positionsCollection?.position ?? [];
