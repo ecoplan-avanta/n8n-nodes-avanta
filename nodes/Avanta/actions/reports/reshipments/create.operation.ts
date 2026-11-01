@@ -2,17 +2,17 @@ import type {
     IDataObject,
     IExecuteFunctions,
     INodeExecutionData,
-    INodeProperties,
     JsonObject,
 } from 'n8n-workflow';
 import { NodeApiError, NodeOperationError } from 'n8n-workflow';
 
+import type {AvantaProperty} from '../../../helpers/avantaVersion';
 import { updateDisplayOptions } from '../../../helpers/displayOptions';
-import { prepareErrorData, formatExtensionAttributes, formatDate } from '../../../helpers/utils';
+import { prepareErrorData, formatExtensionAttributes, formatDate, getJsonArrayParameter } from '../../../helpers/utils';
 import { createApiRequest } from '../../../transport';
 import type { DocumentFile, ReshipmentItem, ReshipmentReport } from '../../../transport';
 
-const additionalFieldsOptions: INodeProperties[] = [
+const additionalFieldsOptions: AvantaProperty[] = [
     { displayName: 'Custom Date 1', name: 'custom_date1', type: 'dateTime', default: '', description: 'Custom date field 1' },
     { displayName: 'Custom Date 2', name: 'custom_date2', type: 'dateTime', default: '', description: 'Custom date field 2' },
     { displayName: 'Custom Price 1', name: 'custom_price1', type: 'number', default: 0, description: 'Custom price field 1' },
@@ -67,7 +67,7 @@ const additionalFieldsOptions: INodeProperties[] = [
     { displayName: 'Billing Zip', name: 'billing_zip', type: 'string', default: '', description: 'Reshipment billing zip' },
 ];
 
-const properties: INodeProperties[] = [
+const properties: AvantaProperty[] = [
     // Required fields
     {
         displayName: 'Customer ID',
@@ -349,6 +349,7 @@ const properties: INodeProperties[] = [
 																		type: 'string',
 																		default: '',
 																		description: 'Status of the item',
+																		since: '3.8',
 																	},
 																	{
 																		displayName: 'Tax Amount',
@@ -540,7 +541,7 @@ export async function execute(this: IExecuteFunctions): Promise<INodeExecutionDa
             };
 
             if (this.getNodeParameter('reshipment_positions_type', i) == 'json') {
-                report.reshipment_positions = this.getNodeParameter('reshipment_positions_json', i) as Array<ReshipmentItem>;
+                report.reshipment_positions = getJsonArrayParameter.call(this, 'reshipment_positions_json', i) as unknown as Array<ReshipmentItem>;
             } else {
                 const positionsCollection = this.getNodeParameter('reshipment_positions', i) as {
                     position?: Array<Partial<ReshipmentItem> & { additionalFields?: Record<string, any> }>

@@ -55,7 +55,7 @@ export async function execute(this: IExecuteFunctions): Promise<INodeExecutionDa
     const items = this.getInputData();
     const allExternalIds: string[] = [];
     const returnData: INodeExecutionData[] = [];
-    const groupId = this.getNodeParameter('group_id', 0) as string;
+    const groupId = this.getNodeParameter('store_group_id', 0) as string;
 
     for (let i = 0; i < items.length; i++) {
         try {

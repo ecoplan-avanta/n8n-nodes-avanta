@@ -12,7 +12,6 @@ import { createApiRequest } from '../../../transport';
 import type { TrackingReport } from '../../../transport';
 
 const additionalFieldsOptions: INodeProperties[] = [
-    { displayName: 'Created At', name: 'created_at', type: 'dateTime', default: '', description: 'Creation date of the tracking' },
     { displayName: 'Customer Order ID', name: 'customer_orderid', type: 'string', default: '', description: 'Order ID provided by the customer' },
     { displayName: 'Customer Shipment ID', name: 'customer_shipmentid', type: 'string', default: '', description: 'Shipment ID provided by the customer' },
     {

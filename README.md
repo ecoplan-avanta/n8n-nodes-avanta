@@ -73,6 +73,13 @@ For Docker installations, you can install community nodes by:
    - **Host**: Your avanta API base URL including store scope (e.g., `https://your-avanta-instance.com/rest/STORE_CODE` or `https://your-avanta-instance.com/rest/all` for all stores)
    - **Access Token**: Your avanta API access token
 
+### avanta Version
+
+Each avanta node has an **avanta Version** setting. Select the avanta version of the connected shop: the node then only shows the operations and fields this version supports and sends the matching API fields. Version-dependent fields are marked in their description, e.g. *(available from avanta v3.7)*.
+
+- New nodes default to the latest avanta version.
+- Nodes from workflows created before this setting existed default to avanta 3.6, so they keep their previous behaviour.
+
 ### Getting API Credentials
 
 To obtain your avanta API credentials, you'll need to generate an access token through the avanta admin interface:
@@ -136,7 +143,7 @@ The avanta node supports comprehensive B2B E-Commerce operations across the foll
 
 ### Company Addresses
 - **Create/Update**: Add or modify billing and shipping addresses for B2B customers
-- **Deactivate**: Deactivate company addresses
+- **Delete**: Delete a company address by its address ID
 - **Get Many**: Retrieve multiple company addresses
 
 ### Company Contacts
@@ -155,8 +162,8 @@ The avanta node supports comprehensive B2B E-Commerce operations across the foll
 - **Create/Update**: Set up product or category restrictions for companies
 - **Delete**: Remove company restrictions
 
-### Company Roles *(available from avanta v3.6)*
-- **Create/Update**: Define roles and permissions for company users
+### Company Roles
+- **Create/Update**: Define roles and permissions for company users *(available from avanta v3.6)*
 - **Delete**: Remove company roles
 - **Get Many**: Retrieve multiple company roles
 
@@ -183,10 +190,6 @@ The avanta node supports comprehensive B2B E-Commerce operations across the foll
 - **Create Item**: Create or update downloadable items
 - **Remove Item**: Remove downloadable items
 
-### Order Management
-- **Order Create**: Create new orders programmatically
-- **Order Simulation**: Execute order simulations for testing and validation
-
 ### Business Reports
 - **Backorders**: Generate reports for items on backorder
 - **Credit Memos**: Create credit memo documentation for returns
@@ -205,6 +208,21 @@ The avanta node supports comprehensive B2B E-Commerce operations across the foll
 - **Create**: Set up sales territories and organizational structures
 - **Get Many**: Retrieve multiple sales organizations
 - **Remove**: Delete sales organizations
+
+### avanta Version Compatibility
+
+Operations and fields that depend on the avanta version (all others work with every supported version). Each version refers to its latest patch release (e.g. 3.5 = 3.5.1):
+
+| Resource / Field | avanta version |
+|---|---|
+| Company: Customer Group ID (single) | up to 3.6 |
+| Company: Customer Group IDs (multiple, comma-separated) | 3.7 and newer |
+| Company Role: Create/Update | 3.6 and newer |
+| Company Rule | 3.6 and newer |
+| Requests - Ticket: Create/Update | 3.6 and newer |
+| Requests - Return Registration: Create/Update | 3.6 and newer |
+| Requests - Inquiry: Create/Update | 3.5 and newer |
+| Servicecenter Backorder / Reshipment: position field *Status* | 3.8 and newer |
 
 ## Usage Examples
 

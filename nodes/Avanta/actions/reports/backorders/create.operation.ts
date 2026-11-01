@@ -2,17 +2,17 @@ import type {
     IDataObject,
     IExecuteFunctions,
     INodeExecutionData,
-    INodeProperties,
     JsonObject,
 } from 'n8n-workflow';
 import { NodeApiError, NodeOperationError } from 'n8n-workflow';
 
+import type {AvantaProperty} from '../../../helpers/avantaVersion';
 import { updateDisplayOptions } from '../../../helpers/displayOptions';
-import { prepareErrorData, formatExtensionAttributes, formatDate } from '../../../helpers/utils';
+import { prepareErrorData, formatExtensionAttributes, formatDate, getJsonArrayParameter } from '../../../helpers/utils';
 import { createApiRequest } from '../../../transport';
 import type { DocumentFile, BackorderItem, BackorderReport } from '../../../transport';
 
-const backorderAdditionalFieldsOptions: INodeProperties[] = [
+const backorderAdditionalFieldsOptions: AvantaProperty[] = [
     { displayName: 'Backorder Date', name: 'backorder_date', type: 'dateTime', default: '', description: 'Date of the backorder' },
     { displayName: 'Backorder ID', name: 'backorder_id', type: 'number', default: 0, description: 'Internal backorder ID' },
     { displayName: 'Comment', name: 'comment', type: 'string', default: '', description: 'Comment for the backorder' },
@@ -74,7 +74,7 @@ const backorderAdditionalFieldsOptions: INodeProperties[] = [
     { displayName: 'Shipping Zip', name: 'shipping_zip', type: 'string', default: '', description: 'Backorder shipping zip' },
 ];
 
-const properties: INodeProperties[] = [
+const properties: AvantaProperty[] = [
     // Required fields
     {
         displayName: 'Customer ID',
@@ -379,6 +379,7 @@ const properties: INodeProperties[] = [
 																		type: 'string',
 																		default: '',
 																		description: 'Status of the item',
+																		since: '3.8',
 																	},
 																	{
 																		displayName: 'Tax Amount',
@@ -565,7 +566,7 @@ export async function execute(this: IExecuteFunctions): Promise<INodeExecutionDa
             };
 
             if (this.getNodeParameter('backorder_positions_type', i) == 'json') {
-                report.backorder_positions = this.getNodeParameter('backorder_positions_json', i) as Array<BackorderItem>;
+                report.backorder_positions = getJsonArrayParameter.call(this, 'backorder_positions_json', i) as unknown as Array<BackorderItem>;
             } else {
                 const positionsCollection = this.getNodeParameter('backorder_positions', i) as {
                     position?: Array<Partial<BackorderItem> & { additionalFields?: Record<string, any> }>

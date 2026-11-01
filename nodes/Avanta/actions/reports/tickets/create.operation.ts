@@ -16,7 +16,7 @@ import type {
 import { NodeApiError } from 'n8n-workflow';
 
 import { updateDisplayOptions } from '../../../helpers/displayOptions';
-import { prepareErrorData, formatExtensionAttributes } from '../../../helpers/utils';
+import { prepareErrorData, formatExtensionAttributes, getJsonArrayParameter } from '../../../helpers/utils';
 import type {TicketReport} from '../../../transport';
 import { createApiRequest } from '../../../transport';
 
@@ -223,6 +223,7 @@ export async function execute(this: IExecuteFunctions): Promise<INodeExecutionDa
         try {
             const report: TicketReport = {
                 customer_id: this.getNodeParameter('customer_id', i) as string,
+                ticket_number: this.getNodeParameter('ticket_number', i) as string,
                 website_id: this.getNodeParameter('website_id', i) as number,
                 store_id: this.getNodeParameter('store_id', i) as number,
                 subject: this.getNodeParameter('subject', i) as string,
@@ -231,7 +232,7 @@ export async function execute(this: IExecuteFunctions): Promise<INodeExecutionDa
 
             // Handle comments
             if (this.getNodeParameter('comments_type', i) == 'json') {
-                report.comments = JSON.stringify(this.getNodeParameter('comments_json', i)) as string;
+                report.comments = JSON.stringify(getJsonArrayParameter.call(this, 'comments_json', i));
             } else {
                 const commentsCollection = this.getNodeParameter('comments', i) as { comment_entry?: Array<Record<string, any>>};
                 const commentsArray = commentsCollection?.comment_entry ?? [];

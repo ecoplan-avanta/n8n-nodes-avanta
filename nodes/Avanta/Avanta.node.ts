@@ -6,7 +6,6 @@ import type {
 	INodeExecutionData,
 	INodeType,
 	INodeTypeDescription,
-	INodePropertyOptions,
 } from 'n8n-workflow';
 
 import {router} from './actions/router';
@@ -27,10 +26,12 @@ import * as download from './actions/download';
 import * as bom from './actions/bom';
 import * as category from './actions/category';
 import {loadOptions} from './methods';
+import {applyAvantaVersions, avantaVersionProperties} from './helpers/avantaVersion';
+import type {AvantaPropertyOption} from './helpers/avantaVersion';
 
 // Kept as a named constant (not inlined) so the resource list can stay grouped by
 // business area instead of the alphabetical order the linter otherwise enforces.
-const resourceOptions: INodePropertyOptions[] = [
+const resourceOptions: AvantaPropertyOption[] = [
 	{
 		name: 'Company',
 		value: 'company',
@@ -58,6 +59,7 @@ const resourceOptions: INodePropertyOptions[] = [
 	{
 		name: 'Company - Rule',
 		value: 'companyRule',
+		since: '3.6',
 	},
 	{
 		name: 'Company - Sku',
@@ -135,7 +137,8 @@ export class Avanta implements INodeType {
 		name: 'avanta',
 		icon: 'file:avanta.svg',
 		group: ['input'],
-		version: 1,
+		version: [1, 1.1],
+		defaultVersion: 1.1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description: 'Consume avanta API',
 		defaults: {
@@ -150,7 +153,8 @@ export class Avanta implements INodeType {
 				required: true,
 			},
 		],
-		properties: [
+		properties: applyAvantaVersions([
+			...avantaVersionProperties,
 			{
 				displayName: 'Resource',
 				name: 'resource',
@@ -175,7 +179,7 @@ export class Avanta implements INodeType {
             ...download.description,
             ...bom.description,
             ...category.description
-        ],
+        ]),
 	};
 
 	methods = {

@@ -157,18 +157,6 @@ const properties: INodeProperties[] = [
                 default: '',
             },
             {
-                displayName: 'Default Billing Address ID',
-                name: 'default_billing',
-                type: 'string',
-                default: '',
-            },
-            {
-                displayName: 'Default Shipping Address ID',
-                name: 'default_shipping',
-                type: 'string',
-                default: '',
-            },
-            {
                 displayName: 'Gender',
                 name: 'gender',
                 type: 'options',
@@ -198,12 +186,6 @@ const properties: INodeProperties[] = [
                     loadOptionsMethod: 'getGroups',
                 },
                 default: '',
-            },
-            {
-                displayName: 'Is Subscribed',
-                name: 'is_subscribed',
-                type: 'boolean',
-                default: false,
             },
             {
                 displayName: 'Middle Name',
@@ -244,18 +226,6 @@ const properties: INodeProperties[] = [
             {
                 displayName: 'Suffix',
                 name: 'suffix',
-                type: 'string',
-                default: '',
-            },
-            {
-                displayName: 'Vertex Customer Code',
-                name: 'vertex_customer_code',
-                type: 'string',
-                default: '',
-            },
-            {
-                displayName: 'Vertex Customer Country',
-                name: 'vertex_customer_country',
                 type: 'string',
                 default: '',
             },
