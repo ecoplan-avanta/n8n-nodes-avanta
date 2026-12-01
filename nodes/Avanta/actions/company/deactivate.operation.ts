@@ -5,6 +5,7 @@ import {
 } from 'n8n-workflow';
 import { NodeApiError } from 'n8n-workflow';
 
+import { isAvantaVersionAtLeast } from '../../helpers/avantaVersion';
 import { updateDisplayOptions } from '../../helpers/displayOptions';
 import { prepareErrorData } from '../../helpers/utils';
 import { createApiRequest } from '../../transport';
@@ -38,7 +39,7 @@ const properties: INodeProperties[] = [
                 operation: ['deactivate'],
             },
         },
-        description: 'Whitelist of external IDs to remain active (e.g., EXT1,EXT2 or ["EXT1", "EXT2"] via <a href="https://docs.n8n.io/code/expressions/">n8n expressions</a>). All other companies are deactivated. Use comma-separated IDs or a JSON array/single ID. Leave empty to skip an item.',
+        description: 'Allowlist of external IDs to remain active (e.g., EXT1,EXT2 or ["EXT1", "EXT2"] via <a href="https://docs.n8n.io/code/expressions/">n8n expressions</a>). All other companies are deactivated. Use comma-separated IDs or a JSON array/single ID. Leave empty to skip an item.',
     },
 ];
 
@@ -51,9 +52,12 @@ const displayOptions = {
 
 export const description = updateDisplayOptions(displayOptions, properties);
 
-const restUrl = '/V1/proline-admin/company/disablebywhitelistexternal';
+// Renamed in avanta v3.9 (AVANTA-5295)
+const restUrlAllowlist = '/V1/proline-admin/company/disablebyallowlistexternal';
+const restUrlLegacy = '/V1/proline-admin/company/disablebywhitelistexternal';
 
 export async function execute(this: IExecuteFunctions): Promise<INodeExecutionData[]> {
+    const restUrl = isAvantaVersionAtLeast.call(this, '3.9') ? restUrlAllowlist : restUrlLegacy;
     const items = this.getInputData();
     const allExternalIds: string[] = [];
     const returnData: INodeExecutionData[] = [];
