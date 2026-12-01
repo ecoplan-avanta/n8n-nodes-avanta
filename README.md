@@ -485,9 +485,10 @@ You can also view the releases on [GitHub Releases](https://github.com/ecoplan-a
 >
 > GitHub Releases are automatically created after npm publish via GitHub Actions.
 
-**Latest Version**: 0.1.80
+**Latest Version**: 0.1.81
 
 **Highlights of recent releases**:
+- AVANTAN8N-61 Umstellung von whitelist API Endpunkten
 - Added CHANGELOG.md and README.md to npm package
 - Version publishing workflow improvements
 - Migrated publishing from GitLab to GitHub
@@ -497,7 +498,6 @@ You can also view the releases on [GitHub Releases](https://github.com/ecoplan-a
 - AVANTAN8N-48: Fixed Dynamic Custom Attributes UI Collection error
 - AVANTAN8N-47: Fixed company deactivation functionality
 - Category synchronization support
-- Bill of Materials (BOM) synchronization
 
 ---
 

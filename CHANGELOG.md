@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.81] - 2026-12-01
+
+### Added
+- AVANTAN8N-61 Umstellung von whitelist API Endpunkten
+
 ### Added
 - AVANTAN8N-61 avanta Version 3.9: Company Deactivate und Company SKU Delete nutzen ab 3.9 die umbenannten Allowlist-Endpunkte (AVANTA-5295). Neue Node-Version 1.2; bestehende Nodes der Version 1.1 bleiben auf avanta 3.8
 
