@@ -5,6 +5,7 @@ import {
 } from 'n8n-workflow';
 import { NodeApiError } from 'n8n-workflow';
 
+import { isAvantaVersionAtLeast } from '../../helpers/avantaVersion';
 import { updateDisplayOptions } from '../../helpers/displayOptions';
 import { prepareErrorData } from '../../helpers/utils';
 import { createApiRequest } from '../../transport';
@@ -35,7 +36,7 @@ const properties: INodeProperties[] = [
 				operation: ['delete'],
 			},
 		},
-		description: 'Whitelist of company SKUs to remain active (e.g., SKU1,SKU2 or ["SKU1", "SKU2"] via <a href="https://docs.n8n.io/code/expressions/">n8n expressions</a>). All other SKUs for the company are deleted. Use comma-separated SKUs or a JSON array/single SKU. Leave empty to skip an item.',
+		description: 'Allowlist of company SKUs to remain active (e.g., SKU1,SKU2 or ["SKU1", "SKU2"] via <a href="https://docs.n8n.io/code/expressions/">n8n expressions</a>). All other SKUs for the company are deleted. Use comma-separated SKUs or a JSON array/single SKU. Leave empty to skip an item.',
 	},
 ];
 
@@ -48,9 +49,12 @@ const displayOptions = {
 
 export const description = updateDisplayOptions(displayOptions, properties);
 
-const restUrl = '/V1/proline-admin/catalog/product_list/delete_by_whitelist_company_sku';
+// Renamed in avanta v3.9 (AVANTA-5295)
+const restUrlAllowlist = '/V1/proline-admin/catalog/product_list/delete_by_allowlist_company_sku';
+const restUrlLegacy = '/V1/proline-admin/catalog/product_list/delete_by_whitelist_company_sku';
 
 export async function execute(this: IExecuteFunctions): Promise<INodeExecutionData[]> {
+	const restUrl = isAvantaVersionAtLeast.call(this, '3.9') ? restUrlAllowlist : restUrlLegacy;
 	const items = this.getInputData();
 	const allCompanySkus: string[] = [];
 	const returnData: INodeExecutionData[] = [];

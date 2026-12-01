@@ -79,6 +79,7 @@ Each avanta node has an **avanta Version** setting. Select the avanta version of
 
 - New nodes default to the latest avanta version.
 - Nodes from workflows created before this setting existed default to avanta 3.6, so they keep their previous behaviour.
+- Nodes created with node version 1.1 default to avanta 3.8. Open the node and select 3.9 once the connected shop runs avanta 3.9.
 
 ### Getting API Credentials
 
@@ -223,6 +224,8 @@ Operations and fields that depend on the avanta version (all others work with ev
 | Requests - Return Registration: Create/Update | 3.6 and newer |
 | Requests - Inquiry: Create/Update | 3.5 and newer |
 | Servicecenter Backorder / Reshipment: position field *Status* | 3.8 and newer |
+| Company: Deactivate – endpoint `company/disablebyallowlistexternal` (before: `disablebywhitelistexternal`) | 3.9 and newer |
+| Company SKU: Delete – endpoint `product_list/delete_by_allowlist_company_sku` (before: `delete_by_whitelist_company_sku`) | 3.9 and newer |
 
 ## Usage Examples
 

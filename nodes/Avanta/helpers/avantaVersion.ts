@@ -1,7 +1,12 @@
-import type { INodeProperties, INodePropertyCollection, INodePropertyOptions } from 'n8n-workflow';
+import type {
+	IExecuteFunctions,
+	INodeProperties,
+	INodePropertyCollection,
+	INodePropertyOptions,
+} from 'n8n-workflow';
 
 /** Supported avanta versions, oldest first (the first one also covers older shops). Append new versions at the end. */
-export const AVANTA_VERSIONS = ['3.4', '3.5', '3.6', '3.7', '3.8'] as const;
+export const AVANTA_VERSIONS = ['3.4', '3.5', '3.6', '3.7', '3.8', '3.9'] as const;
 export type AvantaVersion = (typeof AVANTA_VERSIONS)[number];
 const LATEST: AvantaVersion = AVANTA_VERSIONS[AVANTA_VERSIONS.length - 1];
 
@@ -119,8 +124,31 @@ const versionSelector: INodeProperties = {
 		'Version of the connected avanta shop. Only fields and operations supported by this version are shown.',
 };
 
-/** Existing workflows (node version 1) keep avanta 3.6 behaviour, new nodes start with the latest version */
+/**
+ * n8n does not store a parameter that equals its default, so an existing node follows a changed default.
+ * Every node version therefore pins the default it was released with: node version 1 keeps avanta 3.6,
+ * 1.1 keeps 3.8, new nodes (1.2) start with the latest version. Raise the node version when a new avanta
+ * version changes behaviour at runtime, and pin the previous latest version here.
+ */
 export const avantaVersionProperties: INodeProperties[] = [
 	{ ...versionSelector, default: '3.6', displayOptions: { show: { '@version': [1] } } },
-	{ ...versionSelector, displayOptions: { show: { '@version': [{ _cnd: { gte: 1.1 } }] } } },
+	{ ...versionSelector, default: '3.8', displayOptions: { show: { '@version': [1.1] } } },
+	{ ...versionSelector, displayOptions: { show: { '@version': [{ _cnd: { gte: 1.2 } }] } } },
 ];
+
+/** Version of the connected shop as selected on the node */
+export function getAvantaVersion(this: IExecuteFunctions, itemIndex = 0): AvantaVersion {
+	const value = this.getNodeParameter('avantaVersion', itemIndex, LATEST) as string;
+	return (AVANTA_VERSIONS as readonly string[]).includes(value)
+		? (value as AvantaVersion)
+		: AVANTA_VERSIONS[0];
+}
+
+/** True if the selected shop version is the given version or newer, e.g. to choose between renamed endpoints */
+export function isAvantaVersionAtLeast(
+	this: IExecuteFunctions,
+	version: AvantaVersion,
+	itemIndex = 0,
+): boolean {
+	return position(getAvantaVersion.call(this, itemIndex)) >= position(version);
+}

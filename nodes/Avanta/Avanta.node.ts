@@ -137,8 +137,8 @@ export class Avanta implements INodeType {
 		name: 'avanta',
 		icon: 'file:avanta.svg',
 		group: ['input'],
-		version: [1, 1.1],
-		defaultVersion: 1.1,
+		version: [1, 1.1, 1.2],
+		defaultVersion: 1.2,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description: 'Consume avanta API',
 		defaults: {
